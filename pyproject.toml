@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudproof"
+version = "0.1.0"
+description = "Water mapping from radar and optical satellite images under cloud"
+requires-python = ">=3.11"
+dependencies = [
+  "matplotlib",
+  "numpy",
+  "rasterio",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+train = [
+  "alembic",
+  "mlflow-skinny",
+  "onnx",
+  "onnxruntime",
+  "onnxscript",
+  "pillow",
+  "segmentation-models-pytorch",
+  "sqlalchemy",
+  "torch",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

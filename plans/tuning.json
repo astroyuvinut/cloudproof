@@ -1,0 +1,7 @@
+{
+  "r18-stack-c50": {"steps": 2000, "clouds": 0.5},
+  "r18-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2},
+  "r18-gated-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "fusion": "gated"},
+  "r34-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "encoder": "resnet34"},
+  "b0-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "encoder": "efficientnet-b0"}
+}

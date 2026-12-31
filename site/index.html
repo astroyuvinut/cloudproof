@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudProof: water mapping through clouds</title>
+<meta name="description" content="How much does radar help a small water-mapping model as clouds cover the camera?">
+<meta name="theme-color" content="#070C0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#views">Skip to the demo</a>
+
+<main>
+  <div class="instrument">
+    <header class="hero">
+      <canvas class="hero-layer" id="hero-ground" aria-hidden="true"></canvas>
+      <canvas class="hero-layer" id="hero-clouds" aria-hidden="true"></canvas>
+      <h1 class="title" id="title" aria-label="CloudProof"><span>Cloud</span><span>Proof</span></h1>
+      <canvas class="hero-layer hero-front" id="hero-front" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="lede">Clouds block satellite cameras. Radar sees through them. CloudProof measures how much radar helps a small model keep finding water.</p>
+        <p class="status" id="status">No model has been scored yet. Every empty result on this page says so.</p>
+      </div>
+    </header>
+
+    <section class="views" id="views" aria-labelledby="views-title">
+      <div class="section-head">
+        <h2 id="views-title">Same ground, two sensors</h2>
+        <p>Drag the cloud slider. The camera loses the ground. The radar image does not change.</p>
+      </div>
+
+      <label class="scene-picker" id="scene-picker" hidden>
+        <span>Satellite image</span>
+        <select id="scene-select"></select>
+      </label>
+
+      <div class="inputs">
+        <figure>
+          <div class="frame" id="camera-frame">
+            <canvas id="camera" width="512" height="512" role="img" aria-label="Camera view of a river and fields, partly hidden by cloud"></canvas>
+          </div>
+          <figcaption><strong>Camera</strong><span id="camera-note"></span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame" id="radar-frame">
+            <canvas id="radar" width="512" height="512" role="img" aria-label="Radar view of the same river and fields. Water is dark and the image is grainy"></canvas>
+          </div>
+          <figcaption><strong>Radar</strong><span>Water looks dark. The grain is speckle.</span></figcaption>
+        </figure>
+      </div>
+      <p class="note" id="illustration-note">This scene and its clouds are drawn by the page to show the idea. They are not satellite data.</p>
+
+      <h3>Water found by each model</h3>
+      <div class="maps" id="maps"></div>
+      <div class="maps" id="evidence" hidden>
+        <figure>
+          <div class="frame" id="label-frame"></div>
+          <figcaption><strong>Correct answer</strong><span>Grey has no label.</span></figcaption>
+        </figure>
+        <figure id="trust-figure">
+          <div class="frame" id="trust-frame"></div>
+          <figcaption><strong>Reliance on radar</strong><span>Yellow means more radar.</span></figcaption>
+        </figure>
+        <p class="evidence-text" id="trust-text">The combined model decides at each pixel how much to use each sensor. Move the slider to see that choice change with the clouds.</p>
+      </div>
+    </section>
+
+    <section class="curve" aria-labelledby="curve-title">
+      <div class="section-head">
+        <h2 id="curve-title">How fast does each model fail?</h2>
+        <p>Water IoU is the overlap between predicted and real water, divided by everything either one marked as water. 1 is perfect.</p>
+      </div>
+      <ul class="legend" id="legend"></ul>
+      <div class="plot" id="plot"></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Water IoU at each cloud level">
+        <table id="curve-table"></table>
+      </div>
+    </section>
+
+    <div class="control">
+      <label for="cloud">Cloud cover</label>
+      <div class="track">
+        <input id="cloud" type="range" min="0" max="100" value="40" step="1" list="cloud-levels">
+        <datalist id="cloud-levels"><option value="0"></option><option value="25"></option><option value="50"></option><option value="75"></option><option value="100"></option></datalist>
+      </div>
+      <output for="cloud" id="cloud-value">40%</output>
+    </div>
+  </div>
+
+  <section class="scores" aria-labelledby="scores-title">
+    <h2 id="scores-title">The scores that matter</h2>
+    <dl class="headline" id="headline"></dl>
+    <h3>All five methods</h3>
+    <p class="scores-intro">Two use fixed rules with no learning. Three are trained models with the same design. Bolivia and India are floods kept out of training.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Water IoU for all five methods">
+      <table id="methods-table"></table>
+    </div>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Read the results with care</h2>
+    <dl>
+      <div><dt>It maps water, not floods</dt><dd>The labels include normal rivers and lakes, so the model finds all surface water.</dd></div>
+      <div><dt>Clear days favour the camera</dt><dd>The labels were made with help from the camera images.</dd></div>
+      <div><dt>The clouds are artificial</dt><dd>Real clouds also bring thin haze, shadows and soft edges.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>Data: <a href="https://github.com/cloudtostreet/Sen1Floods11">Sen1Floods11</a>, 446 hand-labelled images from 11 flood events. The picture at the top of the page is a drawing.</p>
+</footer>
+
+<script src="data/results.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
