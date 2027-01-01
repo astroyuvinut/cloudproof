@@ -1,0 +1,23 @@
+{
+  "camera-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 0},
+  "radar-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 0},
+  "both-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 0},
+  "both-plain-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.0, "seed": 0},
+  "camera-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 1},
+  "radar-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 1},
+  "both-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 1},
+  "both-plain-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.0, "seed": 1},
+  "camera-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 2},
+  "radar-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 2},
+  "both-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 2},
+  "both-plain-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.0, "seed": 2},
+  "india-camera-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 0, "holdout": "India"},
+  "india-radar-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 0, "holdout": "India"},
+  "india-both-s0": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 0, "holdout": "India"},
+  "india-camera-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 1, "holdout": "India"},
+  "india-radar-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 1, "holdout": "India"},
+  "india-both-s1": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 1, "holdout": "India"},
+  "india-camera-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "camera", "clouds": 0.8, "seed": 2, "holdout": "India"},
+  "india-radar-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "sensors": "radar", "clouds": 0.0, "seed": 2, "holdout": "India"},
+  "india-both-s2": {"steps": 4000, "encoder": "efficientnet-b0", "dice": "batch", "clouds": 0.8, "dropout": 0.2, "seed": 2, "holdout": "India"}
+}

@@ -12,7 +12,7 @@ from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from cloudproof.cache import ImageSet, load_part
 from cloudproof.clouds import training_clouds
 from cloudproof.data import IGNORE, without_event
-from cloudproof.evaluate import image_noise, score_levels
+from cloudproof.evaluate import best_threshold, image_noise, score_levels
 from cloudproof.model import build_model
 from cloudproof.paths import data_dir
 
@@ -33,6 +33,8 @@ class Config:
     decay: float = 1e-2
     seed: int = 0
     holdout: str = ""
+    dice: str = "batch"
+    threshold: float = 0.5
 
 
 def band_statistics(images: torch.Tensor, label: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -71,14 +73,18 @@ def random_batch(
     return radar, camera, label
 
 
-def water_loss(logits: torch.Tensor, label: torch.Tensor) -> torch.Tensor:
+def water_loss(logits: torch.Tensor, label: torch.Tensor, dice_per: str = "batch") -> torch.Tensor:
     logits = logits[:, 0].float()
     known = (label != IGNORE).float()
     target = (label == 1).float()
     cross_entropy = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
     cross_entropy = (cross_entropy * known).sum() / known.sum().clamp(min=1)
     chance = logits.sigmoid() * known
-    dice = 1 - (2 * (chance * target).sum() + 1) / (chance.sum() + target.sum() + 1)
+    axes = (0, 1, 2) if dice_per == "batch" else (1, 2)
+    dice = 1 - (2 * (chance * target).sum(axes) + 1) / (chance.sum(axes) + target.sum(axes) + 1)
+    if dice_per == "image":
+        has_water = (target.sum(axes) > 0).float()
+        dice = (dice * has_water).sum() / has_water.sum().clamp(min=1)
     return cross_entropy + dice
 
 
@@ -103,7 +109,7 @@ def train(config: Config, images: ImageSet) -> nn.Module:
             camera = camera.masked_fill(hidden, 0)
         with torch.autocast(device.type, dtype=torch.bfloat16):
             logits = model(radar.contiguous(memory_format=torch.channels_last), camera.contiguous(memory_format=torch.channels_last))
-        loss = water_loss(logits, label)
+        loss = water_loss(logits, label, config.dice)
         optimiser.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -126,22 +132,23 @@ def load_model(path: Path, device: str = "cpu") -> tuple[Config, nn.Module]:
     return config, model.to(device).eval()
 
 
-def run(name: str, config: Config, images: ImageSet, valid: ImageSet, noise: torch.Tensor, folder: Path) -> dict:
+def run(name: str, config: Config, images: ImageSet, valid: ImageSet, folder: Path) -> dict:
     target = folder / name
     report = target.with_suffix(".json")
     if report.is_file():
         return json.loads(report.read_text())
     if config.holdout:
         images = images.select(without_event(images.names, config.holdout))
-        kept = without_event(valid.names, config.holdout)
-        noise = noise[[valid.names.index(chip) for chip in kept]]
-        valid = valid.select(kept)
+        valid = valid.select(without_event(valid.names, config.holdout))
+    images, valid = images.to("cuda"), valid.to("cuda")
+    noise = image_noise(valid)
     torch.cuda.reset_peak_memory_stats()
     start = time.perf_counter()
     model = train(config, images)
     torch.cuda.synchronize()
     seconds = time.perf_counter() - start
-    scores = score_levels(model, valid, noise)
+    config.threshold = best_threshold(model, valid, noise)
+    scores = score_levels(model, valid, noise, config.threshold)
     result = {
         "name": name,
         "config": asdict(config),
@@ -165,12 +172,11 @@ def main() -> None:
 
     torch.backends.cudnn.benchmark = True
     torch.set_float32_matmul_precision("high")
-    images = load_part(data_dir(), "train").to("cuda")
-    valid = load_part(data_dir(), "valid").to("cuda")
-    noise = image_noise(valid)
+    images = load_part(data_dir(), "train")
+    valid = load_part(data_dir(), "valid")
     for name, options in json.loads(args.plan.read_text()).items():
-        result = run(name, Config(**options), images, valid, noise, args.runs)
-        print(name, result["valid_iou"], "mean", result["valid_mean_iou"], f"{result['seconds']}s", f"{result['peak_memory_mb']}MB", flush=True)
+        result = run(name, Config(**options), images, valid, args.runs)
+        print(name, result["valid_iou"], "mean", result["valid_mean_iou"], "cut-off", result["config"].get("threshold", 0.5), f"{result['seconds']}s", f"{result['peak_memory_mb']}MB", flush=True)
 
 
 if __name__ == "__main__":

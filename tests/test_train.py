@@ -43,6 +43,17 @@ def test_loss_is_finite_without_labels_and_low_when_right() -> None:
     assert water_loss(right, label) < 0.05 < water_loss(-right, label)
 
 
+def test_image_dice_weighs_each_image_equally() -> None:
+    label = torch.zeros(2, 8, 8, dtype=torch.long)
+    label[0] = 1
+    label[1, 0, 0] = 1
+    logits = torch.where(label == 1, 12.0, -12.0)[:, None]
+    logits[1, 0, 0, 0] = -12
+    cross_entropy = 12 / 128
+    assert water_loss(logits, label, "image") - cross_entropy == pytest.approx(0.25, abs=0.01)
+    assert water_loss(logits, label, "batch") - cross_entropy < 0.02
+
+
 def test_band_statistics_use_labelled_pixels_only() -> None:
     images = torch.tensor([[[[1.0, 3.0], [100.0, 100.0]]]])
     mean, deviation = band_statistics(images, torch.tensor([[[0, 1], [IGNORE, IGNORE]]]))

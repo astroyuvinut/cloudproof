@@ -1,0 +1,8 @@
+{
+  "scenes": [
+    {"image": "India_900498", "title": "India", "part": "test"},
+    {"image": "Spain_7387658", "title": "Spain", "part": "test"},
+    {"image": "Somalia_322855", "title": "Somalia", "part": "test"}
+  ],
+  "failures": ["Ghana_866994", "Paraguay_232281", "Sri-Lanka_1049830", "USA_595451", "Bolivia_432776"]
+}

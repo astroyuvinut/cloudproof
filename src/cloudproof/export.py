@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import platform
 import time
 from collections.abc import Callable
@@ -64,11 +65,11 @@ def open_session(path: Path) -> ort.InferenceSession:
     return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
 
 
-def score_session(session: ort.InferenceSession, images: ImageSet, noise: torch.Tensor, level: int) -> float:
+def score_session(session: ort.InferenceSession, images: ImageSet, noise: torch.Tensor, level: int, threshold: float) -> float:
     score = WaterScore()
     for row in range(len(images)):
         logits = session.run(None, sample(images, noise, row, level))[0]
-        score.add(torch.from_numpy(logits[:, 0] > 0), images.label[row : row + 1])
+        score.add(torch.from_numpy(logits[:, 0] > math.log(threshold / (1 - threshold))), images.label[row : row + 1])
     return score.iou
 
 
@@ -102,7 +103,8 @@ def main() -> None:
     args = parser.parse_args()
 
     full, small = args.model.with_suffix(".onnx"), args.model.with_suffix(".int8.onnx")
-    export_onnx(load_model(args.model)[1], full)
+    config, model = load_model(args.model)
+    export_onnx(model, full)
     train = load_part(data_dir(), "train")
     rows = train.names[:: max(len(train) // 50, 1)]
     chosen = train.select(rows)
@@ -117,7 +119,7 @@ def main() -> None:
         report[name] = {
             "size_mb": round(path.stat().st_size / 1e6, 1),
             "cpu_ms": median_ms(lambda: session.run(None, probe)),
-            "iou": {level: round(score_session(session, images, noise, level), 4) for level in args.levels},
+            "iou": {level: round(score_session(session, images, noise, level, config.threshold), 4) for level in args.levels},
         }
     args.model.with_suffix(".export.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))

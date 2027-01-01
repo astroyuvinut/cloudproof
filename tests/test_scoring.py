@@ -4,6 +4,9 @@ import pytest
 import torch
 
 from cloudproof.baselines import otsu_threshold, radar_water, water_index
+from cloudproof.cache import ImageSet
+from cloudproof.clouds import cloud_noise
+from cloudproof.evaluate import best_threshold
 from cloudproof.metrics import WaterScore
 
 
@@ -46,3 +49,15 @@ def test_water_index_is_positive_over_water() -> None:
     camera[0, 11] = torch.tensor([0.02, 0.30])
     index = water_index(camera)
     assert index[0, 0, 0] == pytest.approx(0.6667, abs=1e-3) and index[0, 0, 1] < 0
+
+
+def test_best_threshold_finds_the_cut_off_with_highest_iou() -> None:
+    class RadarChance(torch.nn.Module):
+        def forward(self, radar: torch.Tensor, camera: torch.Tensor) -> torch.Tensor:
+            return torch.logit(radar[:, :1])
+
+    label = torch.zeros(1, 16, 16, dtype=torch.int8)
+    label[0, :8] = 1
+    chance = torch.where(label == 1, 0.25, 0.15)[:, None].repeat(1, 2, 1, 1)
+    images = ImageSet(["a"], chance, torch.zeros(1, 13, 16, 16), label)
+    assert best_threshold(RadarChance(), images, cloud_noise([1], 16)) == 0.2

@@ -61,11 +61,7 @@
           <div class="frame" id="label-frame"></div>
           <figcaption><strong>Correct answer</strong><span>Grey has no label.</span></figcaption>
         </figure>
-        <figure id="trust-figure">
-          <div class="frame" id="trust-frame"></div>
-          <figcaption><strong>Reliance on radar</strong><span>Yellow means more radar.</span></figcaption>
-        </figure>
-        <p class="evidence-text" id="trust-text">The combined model decides at each pixel how much to use each sensor. Move the slider to see that choice change with the clouds.</p>
+        <p class="evidence-text">This map was labelled by hand. Compare it with the three above as you move the slider.</p>
       </div>
     </section>
 
@@ -95,7 +91,7 @@
     <h2 id="scores-title">The scores that matter</h2>
     <dl class="headline" id="headline"></dl>
     <h3>All five methods</h3>
-    <p class="scores-intro">Two use fixed rules with no learning. Three are trained models with the same design. Bolivia and India are floods kept out of training.</p>
+    <p class="scores-intro">Two use fixed rules with no learning. Three are trained models with the same design. Bolivia and India are floods kept out of training. Under full cloud, the radar threshold beats all three trained models on both.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Water IoU for all five methods">
       <table id="methods-table"></table>
     </div>

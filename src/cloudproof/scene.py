@@ -29,7 +29,8 @@ def read_tile(source: rasterio.DatasetReader, row: int, column: int, tile: int) 
 
 
 def map_scene(
-    model: nn.Module, radar_path: Path, camera_path: Path, output: Path, tile: int = 512, overlap: int = 128
+    model: nn.Module, radar_path: Path, camera_path: Path, output: Path,
+    threshold: float = 0.5, tile: int = 512, overlap: int = 128,
 ) -> None:
     device = str(next(model.parameters()).device)
     weight = blend_window(tile)
@@ -58,8 +59,9 @@ def map_scene(
                 empty = ~valid.all(axis=0) & (raw_camera == 0).all(axis=0)
                 missing[area] |= empty[:rows, :columns]
         chance = total / weights
-        water = np.where(missing, 255, chance > 0.5).astype("uint8")
-        confidence = np.where(missing, 255, np.rint(200 * np.abs(chance - 0.5))).astype("uint8")
+        certainty = np.where(chance > threshold, (chance - threshold) / (1 - threshold), (threshold - chance) / threshold)
+        water = np.where(missing, 255, chance > threshold).astype("uint8")
+        confidence = np.where(missing, 255, np.rint(100 * certainty)).astype("uint8")
         profile = {
             "driver": "GTiff",
             "height": height,
@@ -86,7 +88,8 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    map_scene(load_model(args.model, args.device)[1], args.radar, args.camera, args.output)
+    config, model = load_model(args.model, args.device)
+    map_scene(model, args.radar, args.camera, args.output, config.threshold)
     print(args.output)
 
 

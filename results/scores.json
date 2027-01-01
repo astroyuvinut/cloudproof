@@ -1,0 +1,1110 @@
+{
+  "images": {
+    "test": 90,
+    "bolivia": 15,
+    "india": 68
+  },
+  "baselines": {
+    "otsu": {
+      "test": {
+        "0": {
+          "iou": 0.5794,
+          "precision": 0.6898,
+          "recall": 0.7834
+        },
+        "25": {
+          "iou": 0.5794,
+          "precision": 0.6898,
+          "recall": 0.7834
+        },
+        "50": {
+          "iou": 0.5794,
+          "precision": 0.6898,
+          "recall": 0.7834
+        },
+        "75": {
+          "iou": 0.5794,
+          "precision": 0.6898,
+          "recall": 0.7834
+        },
+        "100": {
+          "iou": 0.5794,
+          "precision": 0.6898,
+          "recall": 0.7834
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.7117,
+          "precision": 0.8255,
+          "recall": 0.8376
+        },
+        "25": {
+          "iou": 0.7117,
+          "precision": 0.8255,
+          "recall": 0.8376
+        },
+        "50": {
+          "iou": 0.7117,
+          "precision": 0.8255,
+          "recall": 0.8376
+        },
+        "75": {
+          "iou": 0.7117,
+          "precision": 0.8255,
+          "recall": 0.8376
+        },
+        "100": {
+          "iou": 0.7117,
+          "precision": 0.8255,
+          "recall": 0.8376
+        }
+      },
+      "india": {
+        "0": {
+          "iou": 0.5334,
+          "precision": 0.7909,
+          "recall": 0.621
+        },
+        "25": {
+          "iou": 0.5334,
+          "precision": 0.7909,
+          "recall": 0.621
+        },
+        "50": {
+          "iou": 0.5334,
+          "precision": 0.7909,
+          "recall": 0.621
+        },
+        "75": {
+          "iou": 0.5334,
+          "precision": 0.7909,
+          "recall": 0.621
+        },
+        "100": {
+          "iou": 0.5334,
+          "precision": 0.7909,
+          "recall": 0.621
+        }
+      }
+    },
+    "mndwi": {
+      "test": {
+        "0": {
+          "iou": 0.7716,
+          "precision": 0.823,
+          "recall": 0.9252
+        },
+        "25": {
+          "iou": 0.6228,
+          "precision": 0.825,
+          "recall": 0.7176
+        },
+        "50": {
+          "iou": 0.4229,
+          "precision": 0.8284,
+          "recall": 0.4635
+        },
+        "75": {
+          "iou": 0.2004,
+          "precision": 0.8388,
+          "recall": 0.2084
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.6694,
+          "precision": 0.6983,
+          "recall": 0.9419
+        },
+        "25": {
+          "iou": 0.548,
+          "precision": 0.706,
+          "recall": 0.7101
+        },
+        "50": {
+          "iou": 0.3948,
+          "precision": 0.7168,
+          "recall": 0.4678
+        },
+        "75": {
+          "iou": 0.1878,
+          "precision": 0.7085,
+          "recall": 0.2035
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      },
+      "india": {
+        "0": {
+          "iou": 0.6003,
+          "precision": 0.6525,
+          "recall": 0.8825
+        },
+        "25": {
+          "iou": 0.4888,
+          "precision": 0.6519,
+          "recall": 0.6614
+        },
+        "50": {
+          "iou": 0.3501,
+          "precision": 0.6646,
+          "recall": 0.4252
+        },
+        "75": {
+          "iou": 0.1673,
+          "precision": 0.6676,
+          "recall": 0.1825
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "runs": {
+    "both-plain-s0": {
+      "test": {
+        "0": {
+          "iou": 0.8455,
+          "precision": 0.9005,
+          "recall": 0.9326
+        },
+        "25": {
+          "iou": 0.6617,
+          "precision": 0.8707,
+          "recall": 0.7338
+        },
+        "50": {
+          "iou": 0.4669,
+          "precision": 0.8721,
+          "recall": 0.5013
+        },
+        "75": {
+          "iou": 0.2459,
+          "precision": 0.8928,
+          "recall": 0.2534
+        },
+        "100": {
+          "iou": 0.0381,
+          "precision": 0.9278,
+          "recall": 0.0382
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.8071,
+          "precision": 0.9056,
+          "recall": 0.8813
+        },
+        "25": {
+          "iou": 0.5982,
+          "precision": 0.8872,
+          "recall": 0.6475
+        },
+        "50": {
+          "iou": 0.3366,
+          "precision": 0.8893,
+          "recall": 0.3514
+        },
+        "75": {
+          "iou": 0.1374,
+          "precision": 0.8814,
+          "recall": 0.14
+        },
+        "100": {
+          "iou": 0.007,
+          "precision": 0.7507,
+          "recall": 0.007
+        }
+      }
+    },
+    "both-plain-s1": {
+      "test": {
+        "0": {
+          "iou": 0.8399,
+          "precision": 0.8915,
+          "recall": 0.9355
+        },
+        "25": {
+          "iou": 0.471,
+          "precision": 0.508,
+          "recall": 0.8661
+        },
+        "50": {
+          "iou": 0.3833,
+          "precision": 0.4294,
+          "recall": 0.7811
+        },
+        "75": {
+          "iou": 0.2963,
+          "precision": 0.408,
+          "recall": 0.5198
+        },
+        "100": {
+          "iou": 0.0285,
+          "precision": 0.1568,
+          "recall": 0.0336
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.7965,
+          "precision": 0.9035,
+          "recall": 0.8705
+        },
+        "25": {
+          "iou": 0.4995,
+          "precision": 0.5776,
+          "recall": 0.7868
+        },
+        "50": {
+          "iou": 0.3673,
+          "precision": 0.4514,
+          "recall": 0.6637
+        },
+        "75": {
+          "iou": 0.2635,
+          "precision": 0.4071,
+          "recall": 0.4277
+        },
+        "100": {
+          "iou": 0.016,
+          "precision": 0.1054,
+          "recall": 0.0185
+        }
+      }
+    },
+    "both-plain-s2": {
+      "test": {
+        "0": {
+          "iou": 0.8473,
+          "precision": 0.8957,
+          "recall": 0.9401
+        },
+        "25": {
+          "iou": 0.6722,
+          "precision": 0.8828,
+          "recall": 0.7381
+        },
+        "50": {
+          "iou": 0.4681,
+          "precision": 0.9014,
+          "recall": 0.4933
+        },
+        "75": {
+          "iou": 0.2482,
+          "precision": 0.9056,
+          "recall": 0.2548
+        },
+        "100": {
+          "iou": 0.0475,
+          "precision": 0.8498,
+          "recall": 0.0479
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.8182,
+          "precision": 0.8969,
+          "recall": 0.9031
+        },
+        "25": {
+          "iou": 0.6042,
+          "precision": 0.8963,
+          "recall": 0.6496
+        },
+        "50": {
+          "iou": 0.3645,
+          "precision": 0.9016,
+          "recall": 0.3796
+        },
+        "75": {
+          "iou": 0.1715,
+          "precision": 0.8708,
+          "recall": 0.176
+        },
+        "100": {
+          "iou": 0.0556,
+          "precision": 0.871,
+          "recall": 0.0561
+        }
+      }
+    },
+    "both-s0": {
+      "test": {
+        "0": {
+          "iou": 0.8319,
+          "precision": 0.8885,
+          "recall": 0.9288
+        },
+        "25": {
+          "iou": 0.8124,
+          "precision": 0.8871,
+          "recall": 0.9061
+        },
+        "50": {
+          "iou": 0.7773,
+          "precision": 0.8752,
+          "recall": 0.8743
+        },
+        "75": {
+          "iou": 0.7368,
+          "precision": 0.8611,
+          "recall": 0.8362
+        },
+        "100": {
+          "iou": 0.6629,
+          "precision": 0.8601,
+          "recall": 0.7431
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.6159,
+          "precision": 0.9043,
+          "recall": 0.6589
+        },
+        "25": {
+          "iou": 0.6005,
+          "precision": 0.8954,
+          "recall": 0.6458
+        },
+        "50": {
+          "iou": 0.5909,
+          "precision": 0.8761,
+          "recall": 0.6448
+        },
+        "75": {
+          "iou": 0.5645,
+          "precision": 0.8552,
+          "recall": 0.6242
+        },
+        "100": {
+          "iou": 0.4551,
+          "precision": 0.8582,
+          "recall": 0.4921
+        }
+      }
+    },
+    "both-s1": {
+      "test": {
+        "0": {
+          "iou": 0.8336,
+          "precision": 0.9082,
+          "recall": 0.9103
+        },
+        "25": {
+          "iou": 0.819,
+          "precision": 0.9034,
+          "recall": 0.8975
+        },
+        "50": {
+          "iou": 0.7825,
+          "precision": 0.8913,
+          "recall": 0.8651
+        },
+        "75": {
+          "iou": 0.738,
+          "precision": 0.8776,
+          "recall": 0.8227
+        },
+        "100": {
+          "iou": 0.6631,
+          "precision": 0.8587,
+          "recall": 0.7443
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.6847,
+          "precision": 0.9333,
+          "recall": 0.7199
+        },
+        "25": {
+          "iou": 0.6337,
+          "precision": 0.9259,
+          "recall": 0.6676
+        },
+        "50": {
+          "iou": 0.5718,
+          "precision": 0.9089,
+          "recall": 0.6065
+        },
+        "75": {
+          "iou": 0.5159,
+          "precision": 0.8825,
+          "recall": 0.554
+        },
+        "100": {
+          "iou": 0.4442,
+          "precision": 0.841,
+          "recall": 0.485
+        }
+      }
+    },
+    "both-s2": {
+      "test": {
+        "0": {
+          "iou": 0.8417,
+          "precision": 0.9086,
+          "recall": 0.9196
+        },
+        "25": {
+          "iou": 0.826,
+          "precision": 0.8998,
+          "recall": 0.9097
+        },
+        "50": {
+          "iou": 0.799,
+          "precision": 0.888,
+          "recall": 0.8885
+        },
+        "75": {
+          "iou": 0.7545,
+          "precision": 0.8688,
+          "recall": 0.8516
+        },
+        "100": {
+          "iou": 0.6692,
+          "precision": 0.8521,
+          "recall": 0.7572
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.6173,
+          "precision": 0.9321,
+          "recall": 0.6464
+        },
+        "25": {
+          "iou": 0.5573,
+          "precision": 0.9194,
+          "recall": 0.5859
+        },
+        "50": {
+          "iou": 0.528,
+          "precision": 0.9016,
+          "recall": 0.5603
+        },
+        "75": {
+          "iou": 0.5428,
+          "precision": 0.8783,
+          "recall": 0.5869
+        },
+        "100": {
+          "iou": 0.6306,
+          "precision": 0.8692,
+          "recall": 0.6968
+        }
+      }
+    },
+    "camera-s0": {
+      "test": {
+        "0": {
+          "iou": 0.8439,
+          "precision": 0.902,
+          "recall": 0.9292
+        },
+        "25": {
+          "iou": 0.799,
+          "precision": 0.8876,
+          "recall": 0.8889
+        },
+        "50": {
+          "iou": 0.7104,
+          "precision": 0.8517,
+          "recall": 0.8107
+        },
+        "75": {
+          "iou": 0.5979,
+          "precision": 0.7695,
+          "recall": 0.7283
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.824,
+          "precision": 0.91,
+          "recall": 0.8971
+        },
+        "25": {
+          "iou": 0.7664,
+          "precision": 0.8884,
+          "recall": 0.848
+        },
+        "50": {
+          "iou": 0.6707,
+          "precision": 0.8477,
+          "recall": 0.7626
+        },
+        "75": {
+          "iou": 0.5378,
+          "precision": 0.7608,
+          "recall": 0.6472
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "camera-s1": {
+      "test": {
+        "0": {
+          "iou": 0.8346,
+          "precision": 0.9237,
+          "recall": 0.8964
+        },
+        "25": {
+          "iou": 0.7865,
+          "precision": 0.8956,
+          "recall": 0.8658
+        },
+        "50": {
+          "iou": 0.7122,
+          "precision": 0.8441,
+          "recall": 0.82
+        },
+        "75": {
+          "iou": 0.6085,
+          "precision": 0.7454,
+          "recall": 0.7681
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.8179,
+          "precision": 0.9334,
+          "recall": 0.8686
+        },
+        "25": {
+          "iou": 0.7699,
+          "precision": 0.8897,
+          "recall": 0.8511
+        },
+        "50": {
+          "iou": 0.6711,
+          "precision": 0.8095,
+          "recall": 0.7971
+        },
+        "75": {
+          "iou": 0.5301,
+          "precision": 0.6862,
+          "recall": 0.6998
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "camera-s2": {
+      "test": {
+        "0": {
+          "iou": 0.836,
+          "precision": 0.8883,
+          "recall": 0.9342
+        },
+        "25": {
+          "iou": 0.7851,
+          "precision": 0.8817,
+          "recall": 0.8776
+        },
+        "50": {
+          "iou": 0.705,
+          "precision": 0.8556,
+          "recall": 0.8002
+        },
+        "75": {
+          "iou": 0.5978,
+          "precision": 0.7922,
+          "recall": 0.709
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.8058,
+          "precision": 0.8929,
+          "recall": 0.892
+        },
+        "25": {
+          "iou": 0.7308,
+          "precision": 0.8922,
+          "recall": 0.8016
+        },
+        "50": {
+          "iou": 0.6398,
+          "precision": 0.8695,
+          "recall": 0.7078
+        },
+        "75": {
+          "iou": 0.4657,
+          "precision": 0.7975,
+          "recall": 0.5281
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "india-both-s0": {
+      "india": {
+        "0": {
+          "iou": 0.7448,
+          "precision": 0.885,
+          "recall": 0.8246
+        },
+        "25": {
+          "iou": 0.7018,
+          "precision": 0.8796,
+          "recall": 0.7764
+        },
+        "50": {
+          "iou": 0.6449,
+          "precision": 0.8629,
+          "recall": 0.7185
+        },
+        "75": {
+          "iou": 0.5744,
+          "precision": 0.8405,
+          "recall": 0.6447
+        },
+        "100": {
+          "iou": 0.492,
+          "precision": 0.795,
+          "recall": 0.5635
+        }
+      }
+    },
+    "india-both-s1": {
+      "india": {
+        "0": {
+          "iou": 0.742,
+          "precision": 0.8672,
+          "recall": 0.8371
+        },
+        "25": {
+          "iou": 0.7028,
+          "precision": 0.8634,
+          "recall": 0.7907
+        },
+        "50": {
+          "iou": 0.6537,
+          "precision": 0.8467,
+          "recall": 0.7415
+        },
+        "75": {
+          "iou": 0.5918,
+          "precision": 0.8234,
+          "recall": 0.6778
+        },
+        "100": {
+          "iou": 0.5087,
+          "precision": 0.811,
+          "recall": 0.5772
+        }
+      }
+    },
+    "india-both-s2": {
+      "india": {
+        "0": {
+          "iou": 0.7434,
+          "precision": 0.8758,
+          "recall": 0.8311
+        },
+        "25": {
+          "iou": 0.7028,
+          "precision": 0.8672,
+          "recall": 0.7876
+        },
+        "50": {
+          "iou": 0.6519,
+          "precision": 0.8521,
+          "recall": 0.7351
+        },
+        "75": {
+          "iou": 0.5855,
+          "precision": 0.8373,
+          "recall": 0.6607
+        },
+        "100": {
+          "iou": 0.4908,
+          "precision": 0.7968,
+          "recall": 0.561
+        }
+      }
+    },
+    "india-camera-s0": {
+      "india": {
+        "0": {
+          "iou": 0.7629,
+          "precision": 0.8612,
+          "recall": 0.8699
+        },
+        "25": {
+          "iou": 0.6746,
+          "precision": 0.8478,
+          "recall": 0.7676
+        },
+        "50": {
+          "iou": 0.5639,
+          "precision": 0.8024,
+          "recall": 0.6549
+        },
+        "75": {
+          "iou": 0.4282,
+          "precision": 0.6207,
+          "recall": 0.58
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "india-camera-s1": {
+      "india": {
+        "0": {
+          "iou": 0.7704,
+          "precision": 0.8951,
+          "recall": 0.8469
+        },
+        "25": {
+          "iou": 0.6863,
+          "precision": 0.8748,
+          "recall": 0.761
+        },
+        "50": {
+          "iou": 0.5822,
+          "precision": 0.8534,
+          "recall": 0.6469
+        },
+        "75": {
+          "iou": 0.4485,
+          "precision": 0.7506,
+          "recall": 0.527
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "india-camera-s2": {
+      "india": {
+        "0": {
+          "iou": 0.7693,
+          "precision": 0.8604,
+          "recall": 0.879
+        },
+        "25": {
+          "iou": 0.6857,
+          "precision": 0.8392,
+          "recall": 0.7893
+        },
+        "50": {
+          "iou": 0.5784,
+          "precision": 0.8256,
+          "recall": 0.6589
+        },
+        "75": {
+          "iou": 0.4216,
+          "precision": 0.7362,
+          "recall": 0.4967
+        },
+        "100": {
+          "iou": 0.0,
+          "precision": NaN,
+          "recall": 0.0
+        }
+      }
+    },
+    "india-radar-s0": {
+      "india": {
+        "0": {
+          "iou": 0.525,
+          "precision": 0.823,
+          "recall": 0.5918
+        },
+        "25": {
+          "iou": 0.525,
+          "precision": 0.823,
+          "recall": 0.5918
+        },
+        "50": {
+          "iou": 0.525,
+          "precision": 0.823,
+          "recall": 0.5918
+        },
+        "75": {
+          "iou": 0.525,
+          "precision": 0.823,
+          "recall": 0.5918
+        },
+        "100": {
+          "iou": 0.525,
+          "precision": 0.823,
+          "recall": 0.5918
+        }
+      }
+    },
+    "india-radar-s1": {
+      "india": {
+        "0": {
+          "iou": 0.5004,
+          "precision": 0.8216,
+          "recall": 0.5614
+        },
+        "25": {
+          "iou": 0.5004,
+          "precision": 0.8216,
+          "recall": 0.5614
+        },
+        "50": {
+          "iou": 0.5004,
+          "precision": 0.8216,
+          "recall": 0.5614
+        },
+        "75": {
+          "iou": 0.5004,
+          "precision": 0.8216,
+          "recall": 0.5614
+        },
+        "100": {
+          "iou": 0.5004,
+          "precision": 0.8216,
+          "recall": 0.5614
+        }
+      }
+    },
+    "india-radar-s2": {
+      "india": {
+        "0": {
+          "iou": 0.506,
+          "precision": 0.8098,
+          "recall": 0.5743
+        },
+        "25": {
+          "iou": 0.506,
+          "precision": 0.8098,
+          "recall": 0.5743
+        },
+        "50": {
+          "iou": 0.506,
+          "precision": 0.8098,
+          "recall": 0.5743
+        },
+        "75": {
+          "iou": 0.506,
+          "precision": 0.8098,
+          "recall": 0.5743
+        },
+        "100": {
+          "iou": 0.506,
+          "precision": 0.8098,
+          "recall": 0.5743
+        }
+      }
+    },
+    "radar-s0": {
+      "test": {
+        "0": {
+          "iou": 0.6295,
+          "precision": 0.8423,
+          "recall": 0.7136
+        },
+        "25": {
+          "iou": 0.6295,
+          "precision": 0.8423,
+          "recall": 0.7136
+        },
+        "50": {
+          "iou": 0.6295,
+          "precision": 0.8423,
+          "recall": 0.7136
+        },
+        "75": {
+          "iou": 0.6295,
+          "precision": 0.8423,
+          "recall": 0.7136
+        },
+        "100": {
+          "iou": 0.6295,
+          "precision": 0.8423,
+          "recall": 0.7136
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.5464,
+          "precision": 0.8771,
+          "recall": 0.5917
+        },
+        "25": {
+          "iou": 0.5464,
+          "precision": 0.8771,
+          "recall": 0.5917
+        },
+        "50": {
+          "iou": 0.5464,
+          "precision": 0.8771,
+          "recall": 0.5917
+        },
+        "75": {
+          "iou": 0.5464,
+          "precision": 0.8771,
+          "recall": 0.5917
+        },
+        "100": {
+          "iou": 0.5464,
+          "precision": 0.8771,
+          "recall": 0.5917
+        }
+      }
+    },
+    "radar-s1": {
+      "test": {
+        "0": {
+          "iou": 0.6236,
+          "precision": 0.8506,
+          "recall": 0.7003
+        },
+        "25": {
+          "iou": 0.6236,
+          "precision": 0.8506,
+          "recall": 0.7003
+        },
+        "50": {
+          "iou": 0.6236,
+          "precision": 0.8506,
+          "recall": 0.7003
+        },
+        "75": {
+          "iou": 0.6236,
+          "precision": 0.8506,
+          "recall": 0.7003
+        },
+        "100": {
+          "iou": 0.6236,
+          "precision": 0.8506,
+          "recall": 0.7003
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.5559,
+          "precision": 0.8372,
+          "recall": 0.6233
+        },
+        "25": {
+          "iou": 0.5559,
+          "precision": 0.8372,
+          "recall": 0.6233
+        },
+        "50": {
+          "iou": 0.5559,
+          "precision": 0.8372,
+          "recall": 0.6233
+        },
+        "75": {
+          "iou": 0.5559,
+          "precision": 0.8372,
+          "recall": 0.6233
+        },
+        "100": {
+          "iou": 0.5559,
+          "precision": 0.8372,
+          "recall": 0.6233
+        }
+      }
+    },
+    "radar-s2": {
+      "test": {
+        "0": {
+          "iou": 0.6601,
+          "precision": 0.8488,
+          "recall": 0.748
+        },
+        "25": {
+          "iou": 0.6601,
+          "precision": 0.8488,
+          "recall": 0.748
+        },
+        "50": {
+          "iou": 0.6601,
+          "precision": 0.8488,
+          "recall": 0.748
+        },
+        "75": {
+          "iou": 0.6601,
+          "precision": 0.8488,
+          "recall": 0.748
+        },
+        "100": {
+          "iou": 0.6601,
+          "precision": 0.8488,
+          "recall": 0.748
+        }
+      },
+      "bolivia": {
+        "0": {
+          "iou": 0.5803,
+          "precision": 0.8301,
+          "recall": 0.6586
+        },
+        "25": {
+          "iou": 0.5803,
+          "precision": 0.8301,
+          "recall": 0.6586
+        },
+        "50": {
+          "iou": 0.5803,
+          "precision": 0.8301,
+          "recall": 0.6586
+        },
+        "75": {
+          "iou": 0.5803,
+          "precision": 0.8301,
+          "recall": 0.6586
+        },
+        "100": {
+          "iou": 0.5803,
+          "precision": 0.8301,
+          "recall": 0.6586
+        }
+      }
+    }
+  }
+}

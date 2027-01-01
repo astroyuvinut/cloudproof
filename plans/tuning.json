@@ -3,5 +3,11 @@
   "r18-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2},
   "r18-gated-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "fusion": "gated"},
   "r34-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "encoder": "resnet34"},
-  "b0-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "encoder": "efficientnet-b0"}
+  "b0-stack-c80-d20": {"steps": 2000, "clouds": 0.8, "dropout": 0.2, "encoder": "efficientnet-b0"},
+  "b0-radar": {"steps": 2000, "encoder": "efficientnet-b0", "sensors": "radar"},
+  "b0-gated-c80-d20": {"steps": 2000, "encoder": "efficientnet-b0", "clouds": 0.8, "dropout": 0.2, "fusion": "gated"},
+  "b0-gated-c80-d40": {"steps": 2000, "encoder": "efficientnet-b0", "clouds": 0.8, "dropout": 0.4, "fusion": "gated"},
+  "b0-stack-c80-d20-image": {"steps": 2000, "encoder": "efficientnet-b0", "clouds": 0.8, "dropout": 0.2, "dice": "image"},
+  "b0-stack-c80-d20-image-long": {"steps": 4000, "encoder": "efficientnet-b0", "clouds": 0.8, "dropout": 0.2, "dice": "image"},
+  "b0-stack-c80-d20-long": {"steps": 4000, "encoder": "efficientnet-b0", "clouds": 0.8, "dropout": 0.2}
 }

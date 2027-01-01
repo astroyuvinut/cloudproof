@@ -51,7 +51,7 @@ def main() -> None:
         config, model = load_model(path, "cuda")
         scored = ("india",) if config.holdout else ("test", "bolivia")
         report["runs"][path.stem] = {
-            place: {level: summary(score) for level, score in score_levels(model, places[place], noise[place]).items()}
+            place: {level: summary(score) for level, score in score_levels(model, places[place], noise[place], config.threshold).items()}
             for place in scored
         }
         print(path.stem, {p: [v["iou"] for v in s.values()] for p, s in report["runs"][path.stem].items()}, flush=True)

@@ -16,9 +16,9 @@
     { key: "clear", name: "Clear sky" },
     { key: "cloudy", name: "Full cloud" },
     { key: "boliviaClear", name: "Bolivia, clear" },
-    { key: "boliviaCloudy", name: "Bolivia, full cloud" },
+    { key: "boliviaCloudy", name: "Bolivia, cloudy" },
     { key: "indiaClear", name: "India, clear" },
-    { key: "indiaCloudy", name: "India, full cloud" }
+    { key: "indiaCloudy", name: "India, cloudy" }
   ];
 
   const byId = (id) => document.getElementById(id);
@@ -93,13 +93,6 @@
       if (source) showImage(mapFrames[key], source, `${name}: water found at ${level}% cloud`);
       else mapFrames[key].replaceChildren(el("p", { class: "empty" }, EMPTY));
     });
-  };
-
-  const drawEvidence = (level) => {
-    showImage(byId("label-frame"), scene.label, `Hand-made water label for ${scene.name}`);
-    const trust = scene.trust && scene.trust[level];
-    byId("trust-figure").hidden = byId("trust-text").hidden = !trust;
-    if (trust) showImage(byId("trust-frame"), trust, `Where the model relies on radar at ${level}% cloud`);
   };
 
   const readouts = {};
@@ -189,7 +182,7 @@
     const slots = [
       { value: curvePoint("both", 100), format: formatScore, text: "Water IoU under full cloud, using camera and radar" },
       { value: curvePoint("camera", 100), format: formatScore, text: "Water IoU under full cloud, using the camera only" },
-      { value: results.latencyMs, format: (ms) => `${ms} ms`, text: "Time to map one 512 x 512 image" }
+      { value: results.latencyMs, format: (ms) => `${ms} ms`, text: "Time to map one 512 x 512 image on a laptop GPU" }
     ];
     byId("headline").replaceChildren(
       ...slots.map(({ value, format, text }) =>
@@ -209,7 +202,7 @@
     if (scene) showImage(byId("camera-frame"), scene.camera[level], `Camera view of ${scene.name} at ${level}% cloud`);
     else drawCamera(cover / 100);
     drawMaps(level);
-    if (scene) drawEvidence(level);
+    if (scene) showImage(byId("label-frame"), scene.label, `Hand-made water label for ${scene.name}`);
     moveGuide(cover);
     MODELS.forEach(({ key }) => {
       const point = curvePoint(key, level);
