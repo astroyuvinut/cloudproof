@@ -31,7 +31,7 @@ Water IoU on 90 test images, as mean ± standard deviation over 3 seeds. The tes
 | Radar only | 0.56 ± 0.02 | 0.56 ± 0.02 | 0.51 ± 0.01 | 0.51 ± 0.01 |
 | Both | 0.64 ± 0.04 | 0.51 ± 0.10 | 0.74 ± 0.00 | 0.50 ± 0.01 |
 
-The combined model does not carry over well to new places. In India it beats camera only once clouds reach 25%, but in Bolivia it trails camera only until cloud reaches 75%. Under full cloud, a simple radar threshold beats every trained model in both places.
+The combined model does not carry over well to new places. In India it beats camera only once clouds reach 25%, but in Bolivia it trails camera only until cloud reaches 75%. Under full cloud, a simple radar threshold beats every trained model in both places. The threshold was set on training images that include India, so its India score is not fully unseen, and its lead there is small: 0.53 against 0.51 for the best trained model.
 
 Part of the Bolivia drop has a known cause. Two of its 15 images have a strip of missing radar, which the loader fills with zeros. Filling the strip with typical radar values instead raised the IoU on those two images for all three seeds, in one case from 0.08 to 0.78. This was found on test data, so the scores above are left unchanged.
 
