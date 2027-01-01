@@ -3,11 +3,11 @@ window.CLOUDPROOF_RESULTS = {
     {
       "name": "India",
       "camera": {
-        "0": "data/India_900498/camera-0.webp",
-        "25": "data/India_900498/camera-25.webp",
-        "50": "data/India_900498/camera-50.webp",
-        "75": "data/India_900498/camera-75.webp",
-        "100": "data/India_900498/camera-100.webp"
+        "0": "data/India_900498/view-0.webp",
+        "25": "data/India_900498/view-25.webp",
+        "50": "data/India_900498/view-50.webp",
+        "75": "data/India_900498/view-75.webp",
+        "100": "data/India_900498/view-100.webp"
       },
       "maps": {
         "camera": {
@@ -38,11 +38,11 @@ window.CLOUDPROOF_RESULTS = {
     {
       "name": "Spain",
       "camera": {
-        "0": "data/Spain_7387658/camera-0.webp",
-        "25": "data/Spain_7387658/camera-25.webp",
-        "50": "data/Spain_7387658/camera-50.webp",
-        "75": "data/Spain_7387658/camera-75.webp",
-        "100": "data/Spain_7387658/camera-100.webp"
+        "0": "data/Spain_7387658/view-0.webp",
+        "25": "data/Spain_7387658/view-25.webp",
+        "50": "data/Spain_7387658/view-50.webp",
+        "75": "data/Spain_7387658/view-75.webp",
+        "100": "data/Spain_7387658/view-100.webp"
       },
       "maps": {
         "camera": {
@@ -73,11 +73,11 @@ window.CLOUDPROOF_RESULTS = {
     {
       "name": "Somalia",
       "camera": {
-        "0": "data/Somalia_322855/camera-0.webp",
-        "25": "data/Somalia_322855/camera-25.webp",
-        "50": "data/Somalia_322855/camera-50.webp",
-        "75": "data/Somalia_322855/camera-75.webp",
-        "100": "data/Somalia_322855/camera-100.webp"
+        "0": "data/Somalia_322855/view-0.webp",
+        "25": "data/Somalia_322855/view-25.webp",
+        "50": "data/Somalia_322855/view-50.webp",
+        "75": "data/Somalia_322855/view-75.webp",
+        "100": "data/Somalia_322855/view-100.webp"
       },
       "maps": {
         "camera": {
