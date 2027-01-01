@@ -123,7 +123,7 @@ def site_scene(name: str, title: str, images: ImageSet, noise: torch.Tensor, mod
     scene["label"] = picture(truth, folder / name / "label.webp")
     for level in LEVELS:
         camera = fixed_clouds(images.camera[rows].float(), level, noise[rows])
-        scene["camera"][level] = picture(colour_view(camera[0]), folder / name / f"camera-{level}.webp")
+        scene["camera"][level] = picture(colour_view(camera[0]), folder / name / f"view-{level}.webp")
         for key, (config, model) in models.items():
             chance = predict(model, radar, camera)[0]
             scene["maps"][key][level] = picture(water_view(chance, config.threshold), folder / name / f"{key}-{level}.webp")
